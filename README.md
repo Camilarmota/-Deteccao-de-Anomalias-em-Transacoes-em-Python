@@ -73,9 +73,7 @@ Com base na lista de recomendações apresentada para o projeto:
 - A preparação foi organizada para separar treino, validação e teste, manter o scaler dentro dos pipelines e não usar o teste para escolher o modelo ou o limiar.
 - **Features sequenciais por cartão/cliente não foram criadas:** esta base não contém identificador de cartão ou conta. `Time` sozinho não permite agrupar transações da mesma pessoa. Para implementar essas variáveis sem misturar clientes ou usar informação futura, é necessária uma base com identificador anonimizado e timestamp; a avaliação deve então respeitar a ordem temporal.
 
-## Histórico da conversa e decisões
-
-Este README também consolida o histórico do trabalho realizado no notebook; é um resumo organizado, não uma transcrição literal das mensagens.
+## Histórico de decisões (Resumo organizado)
 
 1. **Revisão do Random Forest:** a conversa começou com a dúvida sobre o trecho de treino e previsão. A recomendação foi acompanhar `fit` e `predict` de métricas da classe fraude, em vez de avaliar somente pela acurácia.
 2. **Auditoria do notebook:** foram encontrados riscos de vazamento: scaler ajustado antes da divisão, SMOTE aplicado à base completa e limiar 0,30 aplicado às probabilidades da Regressão Logística em vez das do XGBoost. O fluxo foi reorganizado em treino, validação e teste estratificados; transformações e amostragem passaram a ocorrer somente no treino.
