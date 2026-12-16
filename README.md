@@ -73,6 +73,17 @@ Com base na lista de recomendações apresentada para o projeto:
 - A preparação foi organizada para separar treino, validação e teste, manter o scaler dentro dos pipelines e não usar o teste para escolher o modelo ou o limiar.
 - **Features sequenciais por cartão/cliente não foram criadas:** esta base não contém identificador de cartão ou conta. `Time` sozinho não permite agrupar transações da mesma pessoa. Para implementar essas variáveis sem misturar clientes ou usar informação futura, é necessária uma base com identificador anonimizado e timestamp; a avaliação deve então respeitar a ordem temporal.
 
+## Histórico da conversa e decisões
+
+Este README também consolida o histórico do trabalho realizado no notebook; é um resumo organizado, não uma transcrição literal das mensagens.
+
+1. **Revisão do Random Forest:** a conversa começou com a dúvida sobre o trecho de treino e previsão. A recomendação foi acompanhar `fit` e `predict` de métricas da classe fraude, em vez de avaliar somente pela acurácia.
+2. **Auditoria do notebook:** foram encontrados riscos de vazamento: scaler ajustado antes da divisão, SMOTE aplicado à base completa e limiar 0,30 aplicado às probabilidades da Regressão Logística em vez das do XGBoost. O fluxo foi reorganizado em treino, validação e teste estratificados; transformações e amostragem passaram a ocorrer somente no treino.
+3. **Organização das etapas:** o notebook passou a seguir exploração dos dados, preparação, modelos baseline, avaliação, ajuste de limiar e hiperparâmetros e explicabilidade com SHAP.
+4. **Recomendações adicionais:** SMOTE e undersampling foram comparados; o Random Forest foi colocado em um Pipeline com limiar; a busca do GridSearchCV foi ampliada; e modelos adicionais foram avaliados pelas métricas da classe fraude.
+5. **Features temporais:** a sugestão de criar sequências por cliente foi mantida como pendência documentada, porque os dados não têm identificador de cartão ou conta. Criá-las usando somente `Time` misturaria transações de pessoas diferentes.
+6. **Documentação:** as conclusões foram atualizadas com os resultados da validação e do teste, e este README reúne a descrição do projeto e o registro consolidado das decisões.
+
 ## Como reproduzir
 
 Abra e execute [`deteccao_fraude.ipynb`](./deteccao_fraude.ipynb) em ordem. O notebook carrega a base pelo URL definido nele e utiliza pandas, NumPy, scikit-learn, imbalanced-learn, XGBoost, SHAP e Matplotlib.
