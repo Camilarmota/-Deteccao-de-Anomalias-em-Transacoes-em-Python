@@ -40,7 +40,7 @@ SMOTE, Balanced Random Forest e undersampling empataram no maior recall, mas o X
 
 O `GridSearchCV` avaliou **24 combinações** em validação cruzada de 3 folds, selecionando pelo recall. A melhor configuração foi `learning_rate=0.05`, `max_depth=3`, `min_child_weight=1` e `n_estimators=100`; o recall médio da busca foi **0,8945**.
 
-Os resultados da tabela usam o mesmo limiar numérico, mas as probabilidades dos modelos não são necessariamente calibradas da mesma forma. Portanto, o limiar comum facilita a comparação inicial, mas não representa necessariamente o mesmo volume operacional de alertas para todos — veja também precisão e F1.
+Os resultados da tabela usam o mesmo limiar numérico, mas as probabilidades dos modelos não são necessariamente calibradas da mesma forma. Portanto, o limiar comum facilita a comparação inicial, mas não representa necessariamente o mesmo volume operacional de alertas para todos. (Veja também precisão e F1).
 
 ## Limiar de decisão e resultado no teste
 
