@@ -84,4 +84,4 @@ Com base na lista de recomendações apresentada para o projeto:
 
 ## Como reproduzir
 
-Abra e execute [`deteccao_fraude.ipynb`](./deteccao_fraude.ipynb) em ordem. O notebook carrega a base pelo URL definido nele e utiliza pandas, NumPy, scikit-learn, imbalanced-learn, XGBoost, SHAP e Matplotlib.
+Abra e execute [`deteccao_fraude.ipynb`](./deteccao_fraude.ipynb) em ordem. O notebook carrega a base pelo URL definido nele e utiliza as Bibliotecas Pandas, NumPy, Scikit-learn, Imbalanced-learn, XGBoost, SHAP e Matplotlib.
