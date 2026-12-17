@@ -16,7 +16,7 @@
 </div>
 
 Projeto criado pela **DIO** e instruído pela especialista **Dra. Isadora Garcia Ferrão** no curso **Santander - Dados com Python e IA**.
-A análise completa está no notebook [`deteccao_fraude.ipynb`](./deteccao_fraude.ipynb).
+A análise completa está no notebook [`deteccao_fraude.ipynb`](./notebook/deteccao_fraude.ipynb).
 
 ---
 
@@ -321,16 +321,26 @@ Com base na lista de recomendações apresentada para o projeto:
 
 ```
 .
-├── README.md
-├── deteccao_fraude.ipynb
-├── requirements.txt
-└── images/          # gráficos exportados do notebook
+├── README.md                         # documentação principal do projeto
+├── LICENSE                           # licença do repositório
+├── requirements.txt                  # dependências Python
+├── base-de-conhecimento/
+│   └── RESUMO.md                     # fundamentos teóricos e metodologia
+├── images/
+│   ├── importancia_variaveis_xgboost_baseline.png
+│   ├── pr_teste_xgboost_smote.png
+│   ├── pr_validacao_regressao_logistica.png
+│   ├── roc_validacao_regressao_logistica.png
+│   ├── shap_resumo_global.png
+│   └── shap_waterfall_fraude.png
+└── notebook/
+    └── deteccao_fraude.ipynb         # análise, modelos e avaliação
 ```
 
 ### Passo a passo
 
 1. Clone o repositório e crie um ambiente virtual (o notebook foi executado em **Python 3.14**).
 2. Instale as dependências: `pip install -r requirements.txt`.
-3. Abra o notebook [`deteccao_fraude.ipynb`](./deteccao_fraude.ipynb) e execute as células **em ordem**. O notebook carrega a base pelo URL definido nele, então é necessário acesso à internet.
+3. Abra o notebook [`deteccao_fraude.ipynb`](./notebook/deteccao_fraude.ipynb) e execute as células **em ordem**. O notebook carrega a base pelo URL definido nele, então é necessário acesso à internet.
 
 **Bibliotecas utilizadas:** Pandas, NumPy, Scikit-learn, Imbalanced-learn, XGBoost, SHAP e Matplotlib.
