@@ -2,6 +2,33 @@
 
 Documento consolidado de suporte teórico, metodológico e prático para o desenvolvimento, interpretação e avaliação de modelos de Aprendizado de Máquina aplicados à detecção de fraudes em cartões de crédito. Esta base de conhecimento fundamenta as decisões técnicas adotadas no projeto **Detecção de Anomalias em Transações com Python**, desenvolvido no âmbito do bootcamp **Santander - Dados com Python e IA** em parceria com a **Digital Innovation One (DIO)** e instruído pela especialista Dra. Isadora Garcia Ferrão.
 
+## Sumário
+
+1. [1. Fundamentos Tecnológicos: Da Regra Fixa à IA Preditiva em Finanças](#1-fundamentos-tecnológicos-da-regra-fixa-à-ia-preditiva-em-finanças)
+2. [2. O Desafio do Desbalanceamento Severo: A Armadilha da Acurácia de 99,8%](#2-o-desafio-do-desbalanceamento-severo-a-armadilha-da-acurácia-de-998)
+   1. [A Ilusão da Acurácia Simples](#a-ilusão-da-acurácia-simples)
+   2. [Estratégias de Reamostragem e Ponderação: Combinações Integradas no Pipeline](#estratégias-de-reamostragem-e-ponderação-combinações-integradas-no-pipeline)
+3. [3. Pré-Processamento de Dados e Prevenção de Vazamento (*Data Leakage*)](#3-pré-processamento-de-dados-e-prevenção-de-vazamento-data-leakage)
+   1. [Tratamento das Variáveis Contínuas (`Amount` e `Time`)](#tratamento-das-variáveis-contínuas-amount-e-time)
+   2. [Divisão dos Dados e Arquitetura de Pipelines](#divisão-dos-dados-e-arquitetura-de-pipelines)
+4. [4. Algoritmos e Famílias de Modelos para Detecção de Anomalias](#4-algoritmos-e-famílias-de-modelos-para-detecção-de-anomalias)
+   1. [Abordagens Não-Supervisionadas e Semi-Supervisionadas](#abordagens-não-supervisionadas-e-semi-supervisionadas)
+   2. [Abordagens Supervisionadas e Modelos de Ensemble](#abordagens-supervisionadas-e-modelos-de-ensemble)
+5. [5. Mapeamento de Métricas: Curva Precision-Recall vs. Curva ROC e o Conceito de AUC](#5-mapeamento-de-métricas-curva-precision-recall-vs-curva-roc-e-o-conceito-de-auc)
+   1. [Clarificação Conceitual: Curva vs. AUC (Area Under the Curve)](#clarificação-conceitual-curva-vs-auc-area-under-the-curve)
+   2. [Matriz de Confusão em Prevenção a Fraudes](#matriz-de-confusão-em-prevenção-a-fraudes)
+   3. [Formulação Matemática das Métricas de Interesse](#formulação-matemática-das-métricas-de-interesse)
+   4. [Superioridade da Área PR-AUC (Average Precision) sobre a ROC-AUC em Fraude](#superioridade-da-área-pr-auc-average-precision-sobre-a-roc-auc-em-fraude)
+   5. [Calibração do Limiar de Decisão (*Decision Threshold*)](#calibração-do-limiar-de-decisão-decision-threshold)
+6. [6. Explicabilidade dos Modelos (XAI) com SHAP em Sistemas Financeiros](#6-explicabilidade-dos-modelos-xai-com-shap-em-sistemas-financeiros)
+   1. [Visualizações Globais de Importância: Gráfico de Barras vs. Gráfico Beeswarm](#visualizações-globais-de-importância-gráfico-de-barras-vs-gráfico-beeswarm)
+   2. [Explicabilidade Local e Conversão de Log-Odds para Probabilidade (Gráfico Waterfall)](#explicabilidade-local-e-conversão-de-log-odds-para-probabilidade-gráfico-waterfall)
+      1. [Exemplo Prático de Conversão de Log-Odds para Probabilidade:](#exemplo-prático-de-conversão-de-log-odds-para-probabilidade)
+7. [7. Da Teoria à Prática: O Pipeline de Referência do Repositório](#7-da-teoria-à-prática-o-pipeline-de-referência-do-repositório)
+   1. [Resultados Obtidos na Etapa de Validação (Limiar de Decisão 0,3)](#resultados-obtidos-na-etapa-de-validação-limiar-de-decisão-03)
+   2. [Escolha do Modelo e Avaliação no Conjunto de Teste](#escolha-do-modelo-e-avaliação-no-conjunto-de-teste)
+   3. [Recomendações e Monitoramento de Data Drift](#recomendações-e-monitoramento-de-data-drift)
+
 ---
 
 ## 1. Fundamentos Tecnológicos: Da Regra Fixa à IA Preditiva em Finanças
