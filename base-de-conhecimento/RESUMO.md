@@ -624,7 +624,7 @@ Elevar o limiar, escolher um modelo mais preciso (como o HistGradientBoosting ou
 ## 10. Referências para Aprofundamento
 
 > [!IMPORTANT]
-> **📚 Informação complementar:** referências adicionadas para quem quer se aprofundar. Não constavam na versão anterior deste documento.
+> **📚 Informação complementar:** referências adicionadas para quem quer se aprofundar.
 
 **Artigos originais**
 
